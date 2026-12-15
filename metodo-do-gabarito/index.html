@@ -1,170 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Método do Gabarito</title>
-
+<title>Método do Gabarito — Técnicas para Concursos</title>
+<meta name="description" content="Acerte mais questões de múltipla escolha mesmo quando ficar entre duas alternativas.">
+<meta property="og:title" content="Método do Gabarito — Técnicas para Concursos"><meta property="og:description" content="Acerte mais questões de múltipla escolha mesmo quando ficar entre duas alternativas.">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K73ZHCM');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Geist,system-ui,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}a:hover{opacity:.9}
-h1,h2,h3,p{margin:0}
-em{font-style:normal;color:#047857}
+:root{--a:#059669;--ad:#047857;--k:#0B1A17;--k2:#132621;--t:#ECFDF5}
+*{box-sizing:border-box}body{margin:0;font-family:Geist,system-ui,sans-serif;color:#18181B;background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}h1,h2,h3,p{margin:0}em{font-style:normal;color:var(--ad)}
 .mono{font-family:'Geist Mono',monospace}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.s{padding:96px 0}.soft{background:#FAFAFC}.dk{background:var(--k);color:#fff}.dk em{color:var(--a)}.tint{background:var(--t)}
+.ey{font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ad);display:inline-block;margin-bottom:14px}.dk .ey{color:var(--a)}
+h1{font-size:56px;line-height:1.05;font-weight:400;letter-spacing:-.045em}
+h2{font-size:42px;line-height:1.1;font-weight:400;letter-spacing:-.035em}
+h3{font-size:21px;font-weight:500;letter-spacing:-.02em}
+.lead{font-size:18px;color:#5B5B66;margin-top:16px;max-width:640px}.dk .lead{color:rgba(255,255,255,.7)}
+.c{text-align:center}.c .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;background:var(--a);color:#fff;font-weight:600;font-size:16px;letter-spacing:.02em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{padding:28px;border-radius:18px;border:1px solid #ECECF1;background:#fff}.dk .card{background:var(--k2);border-color:rgba(255,255,255,.1)}
+.card p{color:#5B5B66;font-size:15px;margin-top:8px}.dk .card p{color:rgba(255,255,255,.68)}
+.ck{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}.ck li{display:flex;gap:12px;font-size:16.5px}.ck li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.no li::before{content:"✕";background:#E5E5EA;color:#5B5B66}
+.img{border-radius:20px;overflow:hidden;background:var(--t)}.img img{width:100%;height:auto}
+.price{font-size:84px;font-weight:300;letter-spacing:-.05em;line-height:1}
+.box{max-width:560px;margin:40px auto 0;padding:40px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid var(--a)}
+details{border-bottom:1px solid #ECECF1;padding:22px 0}summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:var(--a);font-family:'Geist Mono';font-size:22px;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{margin-top:12px;color:#5B5B66}
+.stat b{display:block;font-size:44px;font-weight:300;letter-spacing:-.04em;color:var(--ad)}.stat span{font-size:14px;color:#5B5B66}
+.topbar{background:var(--k);color:#fff;padding:12px 0;font-size:13.5px}
+footer{padding:40px 0;border-top:1px solid #ECECF1;font-size:13.5px;color:#77777F}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6)}
+@media(max-width:860px){.s{padding:60px 0}h1{font-size:36px}h2{font-size:29px}.g2,.g3,.g4{grid-template-columns:1fr;gap:20px}.price{font-size:64px}.box{padding:26px}.btn{width:100%}.rev{order:-1}}
 </style>
-<style>[data-picture-slot]{outline:1px dashed rgba(127,127,127,.35)}html{scroll-behavior:smooth}</style>
-<link rel="stylesheet" href="../assets/anim.css?v=5">
+<link rel="stylesheet" href="../assets/anim.css?v=6">
 </head>
 <body data-accent="16,185,129">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K73ZHCM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+<section class="dk" style="padding:20px 24px 96px;background:var(--k);background-image:radial-gradient(circle at 80% 10%,rgba(16,185,129,.32),transparent 55%)">
+<nav style="max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)"><a href="#" style="display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><img src="../assets/logo.png" alt="" style="width:25px;height:25px"></span>Método do Gabarito</a><a href="#oferta" style="padding:11px 20px;border-radius:999px;background:var(--a);font-weight:600;font-size:14px">Quero o método</a></nav>
+<div class="w g2" style="padding-top:72px">
+<div><span class="ey">● Prof. João Batista</span><h1>Acerte mais questões, mesmo quando ficar <em>entre duas alternativas</em></h1>
+<p class="lead">Sem estudar mais horas, sem dominar todo o conteúdo e sem depender de chute.</p>
+<ul class="ck"><li>Funciona em qualquer concurso</li><li>Em qualquer banca</li><li>Em qualquer área</li></ul>
+<div style="margin-top:32px"><a class="btn btn-solid" href="#oferta" style="border-radius:999px">Quero o Método do Gabarito →</a></div></div>
+<div class="img" style="background:transparent"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/antes-e-dps-1024x576.webp" alt="Antes e depois do método" loading="lazy"></div>
+</div></section>
 
-<div style="width:100%;background:#fff;line-height:1.55">
+<section class="s soft"><div class="w g2">
+<div><span class="ey">● Você se reconhece?</span><h2>Estuda, revisa, resolve questões… <em>e não evolui</em></h2>
+<div style="display:grid;gap:12px;margin-top:28px">
+<div class="card" style="padding:20px 22px"><p style="margin:0;font-size:16.5px;color:#18181B">“Será que estou estudando errado?”</p></div>
+<div class="card" style="padding:20px 22px"><p style="margin:0;font-size:16.5px;color:#18181B">“Por que os aprovados conseguem e eu não?”</p></div>
+<div class="card" style="padding:20px 22px"><p style="margin:0;font-size:16.5px;color:#18181B">“E se der branco na hora da prova?”</p></div>
+</div></div>
+<div style="display:grid;gap:16px"><div class="img"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/Rum-01-1016x1024.png" alt="" loading="lazy"></div></div>
+</div></section>
 
-<!-- HERO -->
-<section style="background:#0B1A17;background-image:radial-gradient(circle at 80% 15%, rgba(16,185,129,.32), rgba(11,26,23,0) 55%);color:#fff;padding:24px 24px 104px">
-  <nav style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
-    <span style="display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><img src="../assets/logo.png" alt="" style="width:25px;height:25px"></span>Método do Gabarito</span>
-    <a href="#oferta" style="padding:11px 20px;border-radius:999px;background:#059669;font-weight:500;font-size:14px">Quero o método</a>
-  </nav>
-  <div style="max-width:1180px;margin:0 auto;padding-top:88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-    <div style="flex:1 1 520px;min-width:0">
-      <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#34D399">● Prof. João Batista</span>
-      <h1 style="font-size:58px;line-height:1.05;font-weight:400;letter-spacing:-.045em;margin:22px 0">Ficou entre duas alternativas? <br><em style="color:#34D399">Saiba qual marcar.</em></h1>
-      <p style="font-size:18.5px;color:rgba(255,255,255,.7);max-width:560px">O Método do Gabarito ensina a decidir nas questões de múltipla escolha sem estudar mais horas, sem dominar todo o conteúdo e sem depender de chute. Vale para qualquer concurso, banca ou área.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:34px">
-        <a href="#oferta" style="padding:16px 28px;border-radius:999px;background:#059669;font-weight:500;font-size:16px">Quero acertar mais questões →</a>
-        <span style="font-size:15px;color:rgba(255,255,255,.65)">R$ 67 à vista · garantia de 7 dias</span>
-      </div>
-      <div class="mono" style="display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;font-size:12.5px;color:rgba(255,255,255,.55)">
-        <div><b style="display:block;font-family:Geist;font-size:28px;font-weight:400;color:#fff">+25 anos</b>de experiência</div>
-        <div><b style="display:block;font-family:Geist;font-size:28px;font-weight:400;color:#fff">~600 mil</b>seguidores</div>
-        <div><b style="display:block;font-family:Geist;font-size:28px;font-weight:400;color:#fff">+11 mil</b>alunos formados</div>
-      </div>
-    </div>
-    <div data-picture-slot style="flex:1 1 400px;aspect-ratio:4 / 5;max-width:500px;border-radius:24px;background:#1C302A;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:14px">Imagem principal (mockup ou foto do professor)</div>
-  </div>
-</section>
+<section class="s"><div class="w g2">
+<div class="img"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/IMG-TEMPLATE-10.png" alt="" loading="lazy"></div>
+<div><h2>Você quer ter <em>segurança</em> na sua preparação?</h2><p class="lead">Se a resposta for sim, o Método do Gabarito é para você.</p></div>
+</div></section>
 
-<!-- DORES -->
-<section style="padding:104px 24px;background:#FBFBFD">
-  <div style="max-width:1180px;margin:0 auto">
-    <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#047857">● Isso parece familiar?</span>
-    <h2 style="font-size:44px;line-height:1.1;font-weight:400;letter-spacing:-.035em;margin-top:16px;max-width:780px">Você estuda, revisa, resolve questões… <br><em>e a nota não sai do lugar.</em></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:16px;margin-top:52px">
-      <div style="padding:26px;border-radius:18px;border:1px solid #ECECF1;background:#fff"><h3 style="font-size:18px;font-weight:500">Horas desperdiçadas</h3><p style="color:#5B5B66;font-size:14.5px;margin-top:8px">A sensação de estudar muito e render pouco.</p></div>
-      <div style="padding:26px;border-radius:18px;border:1px solid #ECECF1;background:#fff"><h3 style="font-size:18px;font-weight:500">Nota estagnada</h3><p style="color:#5B5B66;font-size:14.5px;margin-top:8px">Prova após prova, o mesmo resultado.</p></div>
-      <div style="padding:26px;border-radius:18px;border:1px solid #ECECF1;background:#fff"><h3 style="font-size:18px;font-weight:500">Conteúdo demais</h3><p style="color:#5B5B66;font-size:14.5px;margin-top:8px">Um edital que parece impossível de dominar.</p></div>
-      <div style="padding:26px;border-radius:18px;border:1px solid #ECECF1;background:#fff"><h3 style="font-size:18px;font-weight:500">Medo do branco</h3><p style="color:#5B5B66;font-size:14.5px;margin-top:8px">Saber o conteúdo e travar na hora da prova.</p></div>
-      <div style="padding:26px;border-radius:18px;border:1px solid #ECECF1;background:#fff"><h3 style="font-size:18px;font-weight:500">Direção errada</h3><p style="color:#5B5B66;font-size:14.5px;margin-top:8px">A dúvida se está estudando o que a banca cobra.</p></div>
-    </div>
-    <div data-picture-slot style="margin-top:40px;aspect-ratio:21 / 9;border-radius:22px;background:#D1FAE5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:14px">Imagem antes e depois</div>
-  </div>
-</section>
+<section class="s dk"><div class="w">
+<div class="c"><span class="ey">● Como funciona</span><h2>O método em <em>3 passos</em></h2></div>
+<div class="g3" style="margin-top:52px">
+<div class="card"><div class="img" style="margin-bottom:20px;background:rgba(255,255,255,.04)"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/IMG-TEMPLATE-11.png" alt="" loading="lazy"></div><span class="ey">Passo 01</span><h3>Diagnóstico de direção</h3><p>Realinhe sua estratégia ao que a banca realmente cobra.</p></div>
+<div class="card" style="border-color:var(--a)"><div class="img" style="margin-bottom:20px;background:rgba(255,255,255,.04)"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/IMG-TEMPLATE-11.png" alt="" loading="lazy"></div><span class="ey">Passo 02</span><h3>Filtro de decisão (copie e cole)</h3><p>Em menos de 5 minutos, elimine a alternativa que confunde.</p></div>
+<div class="card"><div class="img" style="margin-bottom:20px;background:rgba(255,255,255,.04)"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/IMG-TEMPLATE-11.png" alt="" loading="lazy"></div><span class="ey">Passo 03</span><h3>Execução sem branco</h3><p>Um protocolo para quando a memória falhar na prova.</p></div>
+</div></div></section>
 
-<!-- 3 PASSOS -->
-<section style="padding:104px 24px;background:#0B1A17;color:#fff">
-  <div style="max-width:1180px;margin:0 auto">
-    <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#34D399">● O método em 3 passos</span>
-    <h2 style="font-size:44px;line-height:1.1;font-weight:400;letter-spacing:-.035em;margin-top:16px">Da dúvida à resposta certa</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:16px;margin-top:56px">
-      <div style="padding:30px;border-radius:18px;background:#132621;border:1px solid rgba(255,255,255,.1)"><span class="mono" style="font-size:13px;color:#34D399">PASSO 01</span><h3 style="font-size:24px;font-weight:400;margin:14px 0 10px">Diagnóstico de direção</h3><p style="font-size:15px;color:rgba(255,255,255,.7)">Realinhe sua estratégia ao que a banca realmente cobra, antes de gastar mais horas.</p></div>
-      <div style="padding:30px;border-radius:18px;background:#0F2A22;border:1px solid rgba(16,185,129,.55)"><span class="mono" style="font-size:13px;color:#34D399">PASSO 02</span><h3 style="font-size:24px;font-weight:400;margin:14px 0 10px">Filtro de decisão</h3><p style="font-size:15px;color:rgba(255,255,255,.7)">Um filtro pronto para aplicar e eliminar, em menos de 5 minutos, a alternativa que confunde.</p></div>
-      <div style="padding:30px;border-radius:18px;background:#132621;border:1px solid rgba(255,255,255,.1)"><span class="mono" style="font-size:13px;color:#34D399">PASSO 03</span><h3 style="font-size:24px;font-weight:400;margin:14px 0 10px">Execução sem branco</h3><p style="font-size:15px;color:rgba(255,255,255,.7)">Um protocolo para seguir quando a memória falhar no meio da prova.</p></div>
-    </div>
-  </div>
-</section>
+<section class="s"><div class="w">
+<div class="c"><span class="ey">● O que você recebe</span><h2>O Manual Completo</h2></div>
+<div class="g4" style="margin-top:48px">
+<div class="card"><h3>Montando o gabarito</h3><p>Como montar seu gabarito na hora da prova.</p></div>
+<div class="card"><h3>Cenários de dúvida</h3><p>O que fazer em cada tipo de dúvida.</p></div>
+<div class="card"><h3>A lógica do método</h3><p>Por que ele funciona e como aplicar.</p></div>
+<div class="card" style="background:var(--t);border-color:#A7F3D0"><h3>Duas surpresas exclusivas</h3><p>Reveladas só para quem concluir o curso.</p></div>
+</div><p class="c" style="margin-top:20px;color:#5B5B66">Inclui material didático em PDF.</p></div></section>
 
-<!-- O QUE INCLUI -->
-<section style="padding:104px 24px">
-  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-    <div style="flex:1 1 480px;min-width:0">
-      <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#047857">● O que você recebe</span>
-      <h2 style="font-size:44px;line-height:1.1;font-weight:400;letter-spacing:-.035em;margin-top:16px">O Manual Completo <br>do <em>Método do Gabarito</em></h2>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:30px">
-        <div style="padding:16px 18px;border-radius:14px;background:#FBFBFD;border:1px solid #ECECF1">✓ Como montar o gabarito na hora da prova</div>
-        <div style="padding:16px 18px;border-radius:14px;background:#FBFBFD;border:1px solid #ECECF1">✓ O que fazer em cada cenário de dúvida</div>
-        <div style="padding:16px 18px;border-radius:14px;background:#FBFBFD;border:1px solid #ECECF1">✓ A lógica por trás do método</div>
-        <div style="padding:16px 18px;border-radius:14px;background:#FBFBFD;border:1px solid #ECECF1">✓ Material didático em PDF</div>
-        <div style="padding:16px 18px;border-radius:14px;background:#ECFDF5;border:1px solid #A7F3D0"><b style="color:#047857;font-weight:500">+ 2 surpresas exclusivas</b> para quem concluir o curso</div>
-      </div>
-      <p style="font-size:15px;color:#5B5B66;margin-top:20px">Dá para assistir tudo em uma tarde.</p>
-    </div>
-    <div data-picture-slot style="flex:1 1 400px;aspect-ratio:1 / 1;max-width:520px;border-radius:24px;background:#D1FAE5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:14px">Mockup do manual / material</div>
-  </div>
-</section>
+<section class="s soft"><div class="w g2">
+<div><span class="ey">● Para quem é</span><h2>O método é para quem…</h2>
+<ul class="ck"><li>Quer ser aprovado o quanto antes</li><li>Estuda muito e não sente evolução</li><li>Não sabe o que priorizar</li><li>Tem dificuldade em se organizar</li><li>Gasta com materiais e não usa</li><li>Quer mais direção nos estudos</li></ul></div>
+<div class="img"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/ChatGPT-Image-28-de-ago.-de-2026-12_45_58-1024x1024.png" alt="" loading="lazy"></div>
+</div></section>
 
-<!-- PARA QUEM -->
-<section style="padding:0 24px 104px">
-  <div style="max-width:1180px;margin:0 auto;padding:40px;border-radius:22px;background:#FBFBFD;border:1px solid #ECECF1">
-    <span class="mono" style="font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#047857">É para você se</span>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px 32px;margin-top:20px;font-size:16.5px">
-      <p>✓ Quer ser aprovado o quanto antes</p>
-      <p>✓ Estuda muito e não sente evolução</p>
-      <p>✓ Tem dificuldade em se organizar</p>
-      <p>✓ Compra materiais e não consegue usar</p>
-    </div>
-  </div>
-</section>
+<section class="s"><div class="w g2">
+<div class="img" style="max-width:420px;margin:0 auto"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/08/ChatGPT-Image-27-de-ago.-de-2026-17_21_35-683x1024.png" alt="" loading="lazy"></div>
+<div><h2>Chega de perder pontos <em>por insegurança</em></h2><p class="lead">Com o método certo, cada dúvida vira uma decisão consciente, e cada questão conta a seu favor.</p></div>
+</div></section>
 
-<!-- PROFESSOR -->
-<section style="padding:104px 24px;background:#FBFBFD">
-  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-    <div data-picture-slot style="flex:1 1 320px;aspect-ratio:4 / 5;max-width:440px;border-radius:24px;background:#D1FAE5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:14px">Foto do Prof. João Batista</div>
-    <div style="flex:1 1 460px;min-width:0">
-      <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#047857">● Quem criou o método</span>
-      <h2 style="font-size:44px;line-height:1.1;font-weight:400;letter-spacing:-.035em;margin-top:16px">Prof. <em>João Batista</em></h2>
-      <p style="font-size:18px;color:#5B5B66;margin-top:18px">Professor e palestrante, com mais de 25 anos de experiência, quase 600 mil seguidores e mais de 11 mil alunos formados. Criou o Método do Gabarito a partir dos padrões que as bancas repetem prova após prova.</p>
-    </div>
-  </div>
-</section>
+<section id="oferta" class="s dk" style="background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.38),transparent 60%)"><div class="w c">
+<span class="ey">● Acesso imediato</span><h2>Comece a acertar mais hoje</h2>
+<div class="box"><p style="color:rgba(255,255,255,.65)">12x de R$ 6,93 ou</p><div class="price">R$ 67</div><p style="margin:10px 0 26px;color:rgba(255,255,255,.75)">à vista</p><a class="btn btn-solid" href="https://pay.hotmart.com/O104985233Q?off=9k3ouuht&amp;checkoutMode=10" style="border-radius:999px;width:100%">Quero comprar agora →</a><p class="mono" style="margin-top:14px;font-size:12px;color:rgba(255,255,255,.5)">Pagamento seguro pela Hotmart · garantia de 7 dias</p></div>
+</div></section>
 
-<!-- OFERTA -->
-<section id="oferta" style="padding:16px 24px">
-  <div style="max-width:1392px;margin:0 auto;border-radius:28px;background:#0B1A17;background-image:radial-gradient(circle at 50% 0%, rgba(16,185,129,.42), rgba(11,26,23,0) 60%);color:#fff;padding:96px 24px">
-    <div style="max-width:520px;margin:0 auto;text-align:center">
-      <span class="mono" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#34D399">● Acesso imediato</span>
-      <h2 style="font-size:46px;line-height:1.1;font-weight:400;letter-spacing:-.035em;margin-top:18px">Comece a acertar mais hoje</h2>
-      <div style="margin-top:36px;padding:34px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(16,185,129,.5)">
-        <div data-picture-slot="contain" style="width:100%;aspect-ratio:16 / 9;border-radius:14px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:24px">Arte da oferta</div>
-        <p style="font-size:15px;color:rgba(255,255,255,.65)">12x de R$ 6,93 ou</p>
-        <p style="font-size:76px;font-weight:300;letter-spacing:-.05em;line-height:1.1">R$ 67</p>
-        <p style="font-size:15px;color:rgba(255,255,255,.7)">à vista</p>
-        <a href="https://pay.hotmart.com/O104985233Q?off=9k3ouuht&amp;checkoutMode=10" style="display:block;margin-top:28px;padding:17px;border-radius:999px;background:#059669;font-weight:500;font-size:16.5px">Quero o Método do Gabarito →</a>
-        <p class="mono" style="font-size:12px;color:rgba(255,255,255,.55);margin-top:16px">Pagamento seguro pela Hotmart</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="s soft"><div class="w">
+<div class="c"><span class="ey">● Depois da compra</span><h2>Como você acessa</h2></div>
+<div class="g3" style="margin-top:48px">
+<div class="card"><span class="ey">01</span><h3>Receba o acesso</h3><p>O acesso chega no seu e-mail logo após a compra.</p></div>
+<div class="card"><span class="ey">02</span><h3>Entre na Hotmart</h3><p>Cadastre-se para assistir às aulas e baixar o PDF.</p></div>
+<div class="card"><span class="ey">03</span><h3>Aplique o método</h3><p>Use já no próximo simulado ou prova.</p></div>
+</div></div></section>
 
-<!-- GARANTIA -->
-<section style="padding:88px 24px">
-  <div style="max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:40px;border-radius:22px;border:1px solid #A7F3D0;background:#ECFDF5">
-    <div class="mono" style="width:120px;height:120px;flex:none;border-radius:50%;border:2px solid #059669;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#047857;font-size:12px"><b style="font-family:Geist;font-size:40px;font-weight:400;line-height:1">7</b>DIAS</div>
-    <div style="flex:1 1 400px"><h3 style="font-size:26px;font-weight:400;letter-spacing:-.02em">Garantia incondicional de 7 dias</h3><p style="color:#5B5B66;margin-top:10px">Assista, aplique e, se não fizer sentido para você, peça o reembolso integral em até 7 dias corridos após a compra.</p></div>
-  </div>
-</section>
+<section class="s"><div class="w g2">
+<div class="img" style="background:var(--t);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--ad)"><img src="https://tecnicasparaconcursos.com.br/wp-content/uploads/2026/04/bio-joao-1024x872.webp" alt="Prof. João Batista" loading="lazy" style="height:100%;object-fit:cover"></div>
+<div><span class="ey">● Quem criou o método</span><h2>Quem é o <em>Prof. João Batista?</em></h2><p class="lead">Professor e palestrante, criador do Método do Gabarito e de outros cursos da Técnicas para Concursos.</p>
+<div style="display:flex;gap:34px;margin-top:28px;flex-wrap:wrap"><div class="stat"><b>+25</b><span>anos de experiência</span></div><div class="stat"><b>~600 mil</b><span>seguidores</span></div><div class="stat"><b>+11 mil</b><span>alunos formados</span></div></div></div>
+</div></section>
 
-<!-- FAQ -->
-<section style="padding:0 24px 104px">
-  <div style="max-width:820px;margin:0 auto">
-    <h2 style="font-size:40px;line-height:1.1;font-weight:400;letter-spacing:-.035em;text-align:center;margin-bottom:40px">Perguntas frequentes</h2>
-    <details style="border-bottom:1px solid #ECECF1;padding:22px 0"><summary style="cursor:pointer;font-size:18px">O método funciona mesmo?</summary><p style="margin-top:12px;color:#5B5B66">Ele se baseia nos padrões que as bancas repetem e aumenta suas chances de acerto. Não substitui o estudo: faz o seu estudo render mais na prova.</p></details>
-    <details style="border-bottom:1px solid #ECECF1;padding:22px 0"><summary style="cursor:pointer;font-size:18px">Já tenho um bom nível. Vale a pena?</summary><p style="margin-top:12px;color:#5B5B66">Sim. Quem já domina o conteúdo usa o método para decidir melhor justamente nas questões em que ainda fica em dúvida.</p></details>
-    <details style="border-bottom:1px solid #ECECF1;padding:22px 0"><summary style="cursor:pointer;font-size:18px">Isso não é chute?</summary><p style="margin-top:12px;color:#5B5B66">Não. O método usa análise dos padrões das bancas e eliminação lógica das alternativas.</p></details>
-    <details style="border-bottom:1px solid #ECECF1;padding:22px 0"><summary style="cursor:pointer;font-size:18px">Quanto tempo leva?</summary><p style="margin-top:12px;color:#5B5B66">Dá para assistir tudo em uma tarde e aplicar já no próximo simulado.</p></details>
-    <details style="border-bottom:1px solid #ECECF1;padding:22px 0"><summary style="cursor:pointer;font-size:18px">E se eu não gostar?</summary><p style="margin-top:12px;color:#5B5B66">Você tem 7 dias corridos para pedir o reembolso integral.</p></details>
-  </div>
-</section>
+<section class="s soft"><div class="w">
+<div class="c"><h2>Agora você tem <em>duas opções</em></h2></div>
+<div class="g2" style="margin-top:44px;align-items:stretch">
+<div class="card" style="padding:34px"><span class="ey" style="color:#5B5B66">Opção 1</span><h3 style="font-size:24px;font-weight:400">Continuar como está</h3><p>Seguir estudando sem direção, perdendo pontos nas questões de dúvida.</p></div>
+<div class="card" style="padding:34px;border-color:var(--a);background:var(--t)"><span class="ey">Opção 2</span><h3 style="font-size:24px;font-weight:400">Acessar o Método do Gabarito</h3><p>Decidir com segurança e transformar dúvida em acerto.</p><div style="margin-top:22px"><a class="btn btn-solid" href="https://pay.hotmart.com/O104985233Q?off=9k3ouuht&amp;checkoutMode=10" style="border-radius:999px">Quero comprar agora →</a></div><p style="font-size:13.5px">12x de R$ 6,93 ou R$ 67 à vista</p></div>
+</div></div></section>
 
-<footer style="padding:40px 24px;border-top:1px solid #ECECF1">
-  <div style="max-width:1180px;margin:0 auto;font-size:13.5px;color:#77777F">© 2026 Técnicas para Concursos · Prof. João Batista</div>
-</footer>
-
-</div>
-
-
-<script src="../assets/anim.js?v=5"></script>
+<section class="s"><div class="w" style="max-width:820px">
+<div class="c" style="margin-bottom:34px"><span class="ey">● Dúvidas</span><h2>Perguntas frequentes</h2></div>
+<details><summary>Esse método realmente funciona?</summary><p>Ele se baseia nos padrões das bancas e aumenta suas chances de acerto, principalmente nas questões de dúvida. Não substitui o estudo.</p></details>
+<details><summary>E se eu já tiver um bom nível de conhecimento?</summary><p>O método ajuda justamente nas questões em que ainda fica dúvida, aumentando suas chances de aprovação.</p></details>
+<details><summary>Isso não é “chutar”?</summary><p>Não. O método usa análise dos padrões das bancas e eliminação lógica das alternativas.</p></details>
+<details><summary>Quanto tempo leva para assistir ao curso?</summary><p>Dá para assistir tudo em uma tarde.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias corridos após a compra para pedir o reembolso integral.</p></details>
+</div></section>
+<footer><div class="w" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© JB Treinamentos Educacionais LTDA – Técnicas para Concursos 2026</span><a href="#">Termos de uso e política de privacidade</a></div></footer>
+<a class="wa" href="https://wa.me/5531993424607" aria-label="Suporte no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script src="../assets/anim.js?v=6"></script>
 </body>
 </html>
