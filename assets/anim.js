@@ -11,7 +11,7 @@ var box=m.querySelector('.vbox');var fb=document.createElement('a');fb.className
 function closeV(){m.classList.remove('open');setTimeout(function(){box.innerHTML=''},300);document.body.style.overflow=''}
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vclose'))closeV()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))closeV()});
-document.querySelectorAll('a[href*="youtu.be/"],a[href*="youtube.com/watch"]').forEach(function(a){
+document.querySelectorAll('a[href*="youtube.com/watch?v=NONE"],a[href*="youtube.com/watch"]').forEach(function(a){
 var id=(a.href.match(/youtu\.be\/([\w-]{6,})/)||a.href.match(/[?&]v=([\w-]{6,})/)||[])[1];if(!id)return;
 var th=a.querySelector('[data-picture-slot]');if(th&&!th.querySelector('img')){th.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';th.style.backgroundSize='cover';th.style.backgroundPosition='center';th.style.color='transparent';th.style.outline='none'}
 a.addEventListener('click',function(e){e.preventDefault();var o=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';
@@ -44,7 +44,7 @@ els.forEach(function(e){io.observe(e)});
 /* cards com efeito de elevação */
 document.querySelectorAll('div[style*="border-radius:18px"],a[href*="youtu"]').forEach(function(c){c.classList.add('lift')});
 /* botão de play pulsando */
-document.querySelectorAll('a[href*="youtu"] div[style*="border-radius:50%"]').forEach(function(p){p.classList.add('play-pulse')});
+document.querySelectorAll('.ytcard div[style*="border-radius:50%"]').forEach(function(p){p.classList.add('play-pulse')});
 /* faixa de bancas em movimento */
 document.querySelectorAll('[data-marquee]').forEach(function(t){t.innerHTML+=t.innerHTML;t.classList.add('mq-track');var w=document.createElement('div');w.className='mq';t.parentNode.insertBefore(w,t);w.appendChild(t)});
 /* fundo animado do topo: pontos conectados */
