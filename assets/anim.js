@@ -7,13 +7,16 @@ document.documentElement.style.setProperty('--acc',A[0]);document.documentElemen
 document.querySelectorAll('a[style*="border-radius:999px"]').forEach(function(b){var st=b.getAttribute('style');if(/background:#(F26B1D|7C3AED|059669)/i.test(st))b.classList.add('btn-solid');else b.classList.add('btn-line')});
 /* vídeos abrem dentro da página */
 var m=document.createElement('div');m.className='vmodal';m.innerHTML='<div class="vwrap"><button class="vclose" aria-label="Fechar vídeo">×</button><div class="vbox"></div></div>';document.body.appendChild(m);
-var box=m.querySelector('.vbox');
+var box=m.querySelector('.vbox');var fb=document.createElement('a');fb.className='vfall';fb.target='_blank';fb.rel='noopener';fb.textContent='O vídeo não carregou? Assistir no YouTube';m.querySelector('.vwrap').appendChild(fb);
 function closeV(){m.classList.remove('open');setTimeout(function(){box.innerHTML=''},300);document.body.style.overflow=''}
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vclose'))closeV()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))closeV()});
 document.querySelectorAll('a[href*="youtu.be/"],a[href*="youtube.com/watch"]').forEach(function(a){
 var id=(a.href.match(/youtu\.be\/([\w-]{6,})/)||a.href.match(/[?&]v=([\w-]{6,})/)||[])[1];if(!id)return;
-a.addEventListener('click',function(e){e.preventDefault();box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Depoimento em vídeo"></iframe>';m.classList.add('open');document.body.style.overflow='hidden'})});
+var th=a.querySelector('[data-picture-slot]');if(th&&!th.querySelector('img')){th.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';th.style.backgroundSize='cover';th.style.backgroundPosition='center';th.style.color='transparent';th.style.outline='none'}
+a.addEventListener('click',function(e){e.preventDefault();var o=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';
+box.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'+o+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Depoimento em vídeo"></iframe>';
+fb.href='https://www.youtube.com/watch?v='+id;m.classList.add('open');document.body.style.overflow='hidden'})});
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* nav fixa com blur ao rolar */
 var nav=document.querySelector('nav');
