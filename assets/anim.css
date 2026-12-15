@@ -15,3 +15,19 @@ a[style*="border-radius:999px"]:hover{transform:translateY(-2px);filter:brightne
 nav{transition:background .3s,box-shadow .3s}
 nav.scrolled{background:rgba(20,18,30,.92)!important;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
 @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.mq-track,.play-pulse{animation:none}}
+/* ===== botões: transição de cor + brilho ===== */
+a[style*="border-radius:999px"]{position:relative;overflow:hidden;transition:transform .25s ease,background-color .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease!important}
+a[style*="border-radius:999px"]::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+a[style*="border-radius:999px"]:hover::after{left:130%}
+a.btn-solid:hover{background:var(--acc-deep)!important;box-shadow:0 14px 34px -10px var(--acc-a)!important;transform:translateY(-3px)}
+a.btn-line:hover{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;transform:translateY(-3px);box-shadow:0 14px 34px -12px var(--acc-a)!important}
+a[style*="border-radius:999px"]:hover{filter:none}
+/* ===== modal de vídeo ===== */
+.vmodal{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,6,14,.86);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.vmodal.open{opacity:1;visibility:visible}
+.vbox{position:relative;width:min(1000px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 100px -20px rgba(0,0,0,.7);transform:scale(.94);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.vmodal.open .vbox{transform:none}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vclose{position:absolute;top:-52px;right:0;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .2s}
+.vclose:hover{background:var(--acc)}
+.vwrap{position:relative;width:min(1000px,100%)}
