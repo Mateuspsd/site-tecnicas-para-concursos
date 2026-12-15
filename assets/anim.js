@@ -1,0 +1,37 @@
+(function(){
+var acc=document.body.getAttribute('data-accent')||'242,107,29';
+document.documentElement.style.setProperty('--acc-a','rgba('+acc+',.55)');
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* nav fixa com blur ao rolar */
+var nav=document.querySelector('nav');
+if(nav){var nh=nav.offsetHeight;var hs=nav.parentElement;hs.style.paddingTop=(parseFloat(getComputedStyle(hs).paddingTop)+nh)+'px';nav.style.cssText+=';position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);z-index:50;backdrop-filter:blur(14px);background:rgba(20,18,30,.55)';
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60)},{passive:true});}
+/* reveal: títulos, textos e cards */
+var sel='section h1,section h2,section h3,section p,section .mono,section [data-picture-slot],section a[style*="border-radius:999px"],section details,section > div > div > div,section > div > div > a';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('nav')&&!e.parentElement.closest('[data-reveal]')});
+els.forEach(function(e,i){e.setAttribute('data-reveal','');e.style.transitionDelay=((i%4)*70)+'ms'});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){io.observe(e)});
+/* cards com efeito de elevação */
+document.querySelectorAll('div[style*="border-radius:18px"],a[href*="youtu"]').forEach(function(c){c.classList.add('lift')});
+/* botão de play pulsando */
+document.querySelectorAll('a[href*="youtu"] div[style*="border-radius:50%"]').forEach(function(p){p.classList.add('play-pulse')});
+/* faixa de bancas em movimento */
+document.querySelectorAll('[data-marquee]').forEach(function(t){t.innerHTML+=t.innerHTML;t.classList.add('mq-track');var w=document.createElement('div');w.className='mq';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+/* fundo animado do topo: pontos conectados */
+var hero=document.querySelector('section');if(!hero)return;
+hero.classList.add('hero-host');var c=document.createElement('canvas');c.className='hero-fx';hero.insertBefore(c,hero.firstChild);
+var x=c.getContext('2d'),w,h,p=[],dpr=Math.min(devicePixelRatio||1,2),mx=-999,my=-999;
+function rs(){w=hero.offsetWidth;h=hero.offsetHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+p=Array.from({length:Math.min(120,Math.round(w*h/15000))},function(){return{x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}})}
+rs();addEventListener('resize',rs);
+hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener('mouseleave',function(){mx=my=-999});
+(function f(){x.clearRect(0,0,w,h);
+for(var i=0;i<p.length;i++){var a=p[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+var dm=(a.x-mx)*(a.x-mx)+(a.y-my)*(a.y-my);if(dm<16000){a.x+=(a.x-mx)*.01;a.y+=(a.y-my)*.01}
+x.fillStyle='rgba(255,255,255,.4)';x.fillRect(a.x,a.y,1.7,1.7)}
+for(var i=0;i<p.length;i++)for(var j=i+1;j<p.length;j++){var dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,d=dx*dx+dy*dy;
+if(d<13000){x.strokeStyle='rgba('+acc+','+(.22*(1-d/13000))+')';x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.stroke()}}
+if(!reduce)requestAnimationFrame(f)})();
+})();
