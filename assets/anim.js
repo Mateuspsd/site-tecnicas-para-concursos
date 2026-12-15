@@ -22,6 +22,19 @@ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var nav=document.querySelector('nav');
 if(nav){var nh=nav.offsetHeight;var hs=nav.parentElement;hs.style.paddingTop=(parseFloat(getComputedStyle(hs).paddingTop)+nh)+'px';nav.style.cssText+=';position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);z-index:50;backdrop-filter:blur(14px);background:rgba(20,18,30,.55)';
 addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60)},{passive:true});}
+/* menu hambúrguer mobile */
+if(nav){var links=nav.querySelector('div');var cta=[].slice.call(nav.querySelectorAll(':scope > a')).pop();
+var bt=document.createElement('button');bt.className='mburger';bt.setAttribute('aria-label','Abrir menu');bt.setAttribute('aria-expanded','false');bt.innerHTML='<span></span><span></span>';nav.appendChild(bt);
+var mm=document.createElement('div');mm.className='mmenu';var html='<div class="ml">';
+var src=links?links.querySelectorAll('a'):[];
+if(!src.length){src=[].slice.call(document.querySelectorAll('section')).filter(function(s){return s.querySelector('h2')}).slice(0,6).map(function(s,i){if(!s.id)s.id='sec'+i;var e=s.querySelector('span.mono'),t=(e?e.textContent:s.querySelector('h2').textContent).replace(/[●?]/g,'').trim().toLowerCase();t=t.charAt(0).toUpperCase()+t.slice(1);return {getAttribute:function(){return '#'+s.id},textContent:t}})}
+html='<div class="ml">';[].forEach.call(src,function(a,i){var h=a.getAttribute?a.getAttribute('href'):a.href;html+='<a href="'+h+'" style="transition-delay:'+(.18+i*.07)+'s"><small>0'+(i+1)+'</small>'+a.textContent+'</a>'});
+html+='</div><div class="mfoot">'+(cta&&cta!==nav.firstElementChild?'<a class="mcta" href="'+cta.getAttribute('href')+'">'+cta.textContent+'</a>':'')+'<p>Técnicas para Concursos · Prof. João Batista</p></div>';
+mm.innerHTML=html;document.body.appendChild(mm);
+function tog(o){document.body.classList.toggle('menu-open',o);bt.setAttribute('aria-expanded',o?'true':'false');bt.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+bt.addEventListener('click',function(){tog(!document.body.classList.contains('menu-open'))});
+mm.addEventListener('click',function(e){if(e.target.closest('a'))tog(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')tog(false)});}
 /* reveal: títulos, textos e cards */
 var sel='section h1,section h2,section h3,section p,section .mono,section [data-picture-slot],section a[style*="border-radius:999px"],section details,section > div > div > div,section > div > div > a';
 var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('nav')&&!e.parentElement.closest('[data-reveal]')});

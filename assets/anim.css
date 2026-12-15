@@ -63,3 +63,31 @@ a[style*="border-radius:999px"]:hover{filter:none}
   .vclose{top:-50px}
   .wa{right:14px;bottom:14px}
 }
+/* ===== MENU MOBILE (hambúrguer) ===== */
+.mburger{display:none;position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);cursor:pointer;z-index:1002;transition:background .3s,border-color .3s}
+.mburger span{position:absolute;left:13px;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s cubic-bezier(.7,0,.2,1),width .3s}
+.mburger span:nth-child(1){top:17px}.mburger span:nth-child(2){top:24px;width:12px}
+.mburger:hover span:nth-child(2){width:18px}
+body.menu-open .mburger{background:var(--acc);border-color:var(--acc)}
+body.menu-open .mburger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .mburger span:nth-child(2){top:21px;width:18px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:1001;display:flex;flex-direction:column;justify-content:space-between;padding:110px 28px 36px;background:#0E0C16;background-image:radial-gradient(circle at 85% 10%,var(--acc-a),transparent 55%);clip-path:circle(0px at calc(100% - 50px) 50px);transition:clip-path .7s cubic-bezier(.77,0,.18,1);visibility:hidden}
+body.menu-open .mmenu{clip-path:circle(150% at calc(100% - 50px) 50px);visibility:visible}
+.mmenu nav,.mmenu .ml{display:flex;flex-direction:column;gap:6px;position:static!important;transform:none!important;width:auto!important;background:none!important;box-shadow:none!important;padding:0!important}
+.mmenu .ml a{display:flex;align-items:baseline;gap:14px;font-size:38px;line-height:1.15;letter-spacing:-.03em;color:#fff;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(40px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),color .2s}
+.mmenu .ml a small{font-family:'Geist Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+.mmenu .ml a:hover,.mmenu .ml a:active{color:var(--acc)}
+body.menu-open .mmenu .ml a{opacity:1;transform:none}
+.mmenu .mfoot{opacity:0;transform:translateY(20px);transition:opacity .5s .45s,transform .6s .45s}
+body.menu-open .mmenu .mfoot{opacity:1;transform:none}
+.mmenu .mfoot a.mcta{display:flex;justify-content:center;padding:17px;border-radius:999px;background:var(--acc);color:#fff;font-weight:500;font-size:16.5px}
+.mmenu .mfoot p{margin:16px 0 0;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:rgba(255,255,255,.45)}
+body.menu-open{overflow:hidden}
+@media (max-width:900px){
+  nav{padding:6px 6px 6px 12px!important;flex-wrap:nowrap!important;gap:10px!important;border-radius:999px!important}
+  nav > div{display:none!important}
+  nav > a:not(:first-child){display:none!important}
+  nav > a:first-child,nav > span:first-child{font-size:14.5px!important;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mburger{display:block}
+  nav{z-index:1003!important}
+}
